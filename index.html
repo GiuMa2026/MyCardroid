@@ -27,7 +27,7 @@ ul{padding-left:24px;margin:8px 0}
 <h1>MyCardroid</h1>
 <p class="versione">Versione 1.17 · Android · Gratis</p>
 
-<a class="scarica" href="MyCardroid.apk" download>⬇ Scarica MyCardroid</a>
+<a class="scarica" id="scarica" href="MyCardroid.apk" download>⬇ Scarica MyCardroid</a>
 <p class="nota">File Android (.apk) · Android 8.0 o superiore</p>
 
 <h2>Cos'è MyCardroid</h2>
@@ -58,5 +58,29 @@ ul{padding-left:24px;margin:8px 0}
 
 <p class="footer">By GiuMa</p>
 </div>
+<script>
+// Contatore download anonimo: registra solo l'evento (nessun dato personale).
+// Il download parte comunque, anche se la registrazione non riesce.
+(function(){
+  var ultimo=0;
+  document.getElementById('scarica').addEventListener('click',function(){
+    var adesso=Date.now();
+    if(adesso-ultimo<2000)return; // doppio tocco: conta una volta
+    ultimo=adesso;
+    try{
+      fetch('https://jduwtbetmrvrxhvgeecb.supabase.co/rest/v1/mycardroid_download_events',{
+        method:'POST',
+        keepalive:true,
+        headers:{
+          'apikey':'sb_publishable_UksaH_UPfj4XyoaZeSJxSg_5N5GArKX',
+          'Content-Type':'application/json',
+          'Prefer':'return=minimal'
+        },
+        body:JSON.stringify({source:'pagina-separata',version:'1.17'})
+      }).catch(function(){});
+    }catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
